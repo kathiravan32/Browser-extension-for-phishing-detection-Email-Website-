@@ -1,0 +1,92 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Phishing Detector — Options</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 20px;
+      max-width: 700px;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      color: #e0e0e0;
+      min-height: 100vh;
+    }
+    h2 { color: #bb86fc; margin-bottom: 20px; font-size: 24px; }
+    label {
+      display: block;
+      margin-top: 15px;
+      color: #e0e0e0;
+      font-weight: 500;
+      font-size: 14px;
+    }
+    input[type="number"],
+    textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      background: #0f3460;
+      border: 2px solid #bb86fc;
+      border-radius: 6px;
+      color: #e0e0e0;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 13px;
+      transition: all 0.3s ease;
+    }
+    input[type="number"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #9366cc;
+      box-shadow: 0 0 8px rgba(187, 134, 252, 0.4);
+      background: #16213e;
+    }
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-right: 8px;
+      cursor: pointer;
+      accent-color: #bb86fc;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+    #save {
+      width: 100%;
+      padding: 12px;
+      margin-top: 20px;
+      background: linear-gradient(135deg, #bb86fc 0%, #9366cc 100%);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 14px;
+    }
+    #save:hover { background: linear-gradient(135deg, #9366cc 0%, #7b4397 100%); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(187, 134, 252, 0.3); }
+    #save:active { transform: translateY(0); }
+    #status {
+      margin-top: 12px;
+      padding: 10px;
+      background: rgba(76, 175, 80, 0.2);
+      border-left: 4px solid #4CAF50;
+      border-radius: 4px;
+      color: #4CAF50;
+      font-weight: 600;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h2>Phishing Detector Settings</h2>
+  <label>Alert threshold (0-100): <input id="threshold" type="number" min="0" max="100"></label>
+  <label><input id="notifySusp" type="checkbox"> Notify on suspicious (score ≥ 30)</label>
+  <label>Whitelist (one hostname per line):<br><textarea id="whitelist" rows="6" style="width:100%"></textarea></label>
+  <button id="save">Save</button>
+  <div id="status" style="margin-top:8px;color:green"></div>
+
+  <script src="options.js"></script>
+</body>
+</html>
